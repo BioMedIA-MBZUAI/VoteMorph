@@ -1,0 +1,23 @@
+# Downloaded by fetch_upstream.py from the authors' repositories (no license there: not redistributed here)
+ModeTv2/network/models_cuda.py
+ModeTv2/network/models_cuda_diff.py
+ModeTv2/network/functional.py
+ModeTv2/modet/include/utils.h
+ModeTv2/modet/modet.cpp
+ModeTv2/modet/modet_kernel.cu
+ModeTv2/modet/setup.py
+GroupMorph/network/Net.py
+GroupMorph/network/Function.py
+UTSRMorph/network/UTSRMorph.py
+UTSRMorph/network/configs_UTSRMorph.py
+TransMatch/network/TransMatch.py
+TransMatch/network/LWSA.py
+TransMatch/network/LWCA.py
+TransMatch/network/basic_LWSA.py
+TransMatch/network/basic_LWCA.py
+TransMatch/network/Decoder.py
+TransMatch/network/Conv3dReLU.py
+TransMatch/network/configs_TransMatch.py
+OTMorph/network/networks.py
+OTMorph/network/network_unet.py
+OTMorph/network/network_resnet.py

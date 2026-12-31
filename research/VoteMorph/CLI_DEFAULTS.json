@@ -1,0 +1,1886 @@
+{
+  "training": [
+    {
+      "options": [
+        "--model"
+      ],
+      "dest": "model",
+      "default": "votemorph_svf",
+      "required": false,
+      "choices": [
+        "votemorph_disp",
+        "votemorph_svf",
+        "votemorph_coarsetofine_disp",
+        "votemorph_coarsetofine_svf",
+        "votemorph_coarsetofinest_disp",
+        "votemorph_coarsetofinest_svf"
+      ],
+      "help": null
+    },
+    {
+      "options": [
+        "--root-dir"
+      ],
+      "dest": "root_dir",
+      "default": ".",
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--images-dir"
+      ],
+      "dest": "images_dir",
+      "default": "imagesTr",
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--masks-dir"
+      ],
+      "dest": "masks_dir",
+      "default": "masksTr",
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--labels-dir"
+      ],
+      "dest": "labels_dir",
+      "default": "labelsTr",
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--val-images-dir"
+      ],
+      "dest": "val_images_dir",
+      "default": "imagesVal",
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--val-masks-dir"
+      ],
+      "dest": "val_masks_dir",
+      "default": "masksVal",
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--val-labels-dir"
+      ],
+      "dest": "val_labels_dir",
+      "default": "labelsVal",
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--dataset-json"
+      ],
+      "dest": "dataset_json",
+      "default": "dataset.json",
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--cache-dir"
+      ],
+      "dest": "cache_dir",
+      "default": "rigid_cache",
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--device"
+      ],
+      "dest": "device",
+      "default": "cuda",
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--workers"
+      ],
+      "dest": "workers",
+      "default": 0,
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--threads"
+      ],
+      "dest": "threads",
+      "default": 4,
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--precision"
+      ],
+      "dest": "precision",
+      "default": "auto",
+      "required": false,
+      "choices": [
+        "auto",
+        "float32",
+        "float16",
+        "bfloat16"
+      ],
+      "help": null
+    },
+    {
+      "options": [
+        "--progress",
+        "--no-progress"
+      ],
+      "dest": "progress",
+      "default": true,
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--progress-interval"
+      ],
+      "dest": "progress_interval",
+      "default": 1.0,
+      "required": false,
+      "choices": null,
+      "help": "Minimum seconds between terminal progress updates; logs use at least 30 seconds"
+    },
+    {
+      "options": [
+        "--feat-ch"
+      ],
+      "dest": "feat_ch",
+      "default": 32,
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--base-ch"
+      ],
+      "dest": "base_ch",
+      "default": 24,
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--depth"
+      ],
+      "dest": "depth",
+      "default": 4,
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--heads"
+      ],
+      "dest": "heads",
+      "default": 4,
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--norm"
+      ],
+      "dest": "norm",
+      "default": "instance",
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--use-fpn",
+        "--no-use-fpn"
+      ],
+      "dest": "use_fpn",
+      "default": true,
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--feature-mode"
+      ],
+      "dest": "feature_mode",
+      "default": "dense",
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--feature-scale"
+      ],
+      "dest": "feature_scale",
+      "default": 1,
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--fine-stride"
+      ],
+      "dest": "fine_stride",
+      "default": 4,
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--coarse-stride"
+      ],
+      "dest": "coarse_stride",
+      "default": 8,
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--finer-stride"
+      ],
+      "dest": "finer_stride",
+      "default": 2,
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--fine-k"
+      ],
+      "dest": "fine_k",
+      "default": 64,
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--coarse-k"
+      ],
+      "dest": "coarse_k",
+      "default": 32,
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--finer-k"
+      ],
+      "dest": "finer_k",
+      "default": 32,
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--cross-connectivity"
+      ],
+      "dest": "cross_connectivity",
+      "default": "knn",
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--dense-key-stride"
+      ],
+      "dest": "dense_key_stride",
+      "default": 32,
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--dense-levels"
+      ],
+      "dest": "dense_levels",
+      "default": "first",
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--dense-max-keys"
+      ],
+      "dest": "dense_max_keys",
+      "default": 4096,
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--attention-edge-budget"
+      ],
+      "dest": "attention_edge_budget",
+      "default": 65536,
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--edge-mode"
+      ],
+      "dest": "edge_mode",
+      "default": "knn",
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--edge-radius"
+      ],
+      "dest": "edge_radius",
+      "default": 16.0,
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--use-mm",
+        "--no-use-mm"
+      ],
+      "dest": "use_mm",
+      "default": false,
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--query-chunk"
+      ],
+      "dest": "query_chunk",
+      "default": 2048,
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--feature-checkpoint",
+        "--no-feature-checkpoint"
+      ],
+      "dest": "feature_checkpoint",
+      "default": true,
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--attention-checkpoint",
+        "--no-attention-checkpoint"
+      ],
+      "dest": "attention_checkpoint",
+      "default": true,
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--geometry-checkpoint",
+        "--no-geometry-checkpoint"
+      ],
+      "dest": "geometry_checkpoint",
+      "default": true,
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--position-bias"
+      ],
+      "dest": "position_bias",
+      "default": "linear",
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--position-hidden"
+      ],
+      "dest": "position_hidden",
+      "default": 16,
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--normalize-position",
+        "--no-normalize-position"
+      ],
+      "dest": "normalize_position",
+      "default": false,
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--mask-attention",
+        "--no-mask-attention"
+      ],
+      "dest": "mask_attention",
+      "default": false,
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--match-uncertainty",
+        "--no-match-uncertainty"
+      ],
+      "dest": "match_uncertainty",
+      "default": false,
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--separate-heads",
+        "--no-separate-heads"
+      ],
+      "dest": "separate_heads",
+      "default": false,
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--separate-attention",
+        "--no-separate-attention"
+      ],
+      "dest": "separate_attention",
+      "default": false,
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--intra-gnn"
+      ],
+      "dest": "intra_gnn",
+      "default": "none",
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--gnn-branches"
+      ],
+      "dest": "gnn_branches",
+      "default": "both",
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--share-gnn",
+        "--no-share-gnn"
+      ],
+      "dest": "share_gnn",
+      "default": false,
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--gnn-per-level",
+        "--no-gnn-per-level"
+      ],
+      "dest": "gnn_per_level",
+      "default": true,
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--gnn-depth"
+      ],
+      "dest": "gnn_depth",
+      "default": 2,
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--gnn-norm",
+        "--no-gnn-norm"
+      ],
+      "dest": "gnn_norm",
+      "default": false,
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--gnn-residual-scale"
+      ],
+      "dest": "gnn_residual_scale",
+      "default": 1.0,
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--gnn-learnable-scale",
+        "--no-gnn-learnable-scale"
+      ],
+      "dest": "gnn_learnable_scale",
+      "default": false,
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--gnn-geometry",
+        "--no-gnn-geometry"
+      ],
+      "dest": "gnn_geometry",
+      "default": true,
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--intra-k"
+      ],
+      "dest": "intra_k",
+      "default": 32,
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--coarse-intra-k"
+      ],
+      "dest": "coarse_intra_k",
+      "default": 0,
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--fine-intra-k"
+      ],
+      "dest": "fine_intra_k",
+      "default": 0,
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--finer-intra-k"
+      ],
+      "dest": "finer_intra_k",
+      "default": 0,
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--interpolator"
+      ],
+      "dest": "interpolator",
+      "default": "bspline",
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--rbf-k"
+      ],
+      "dest": "rbf_k",
+      "default": 16,
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--rbf-sigma"
+      ],
+      "dest": "rbf_sigma",
+      "default": 6.0,
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--svf-steps"
+      ],
+      "dest": "svf_steps",
+      "default": 7,
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--max-node-magnitude"
+      ],
+      "dest": "max_node_magnitude",
+      "default": 0.0,
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--sim-loss"
+      ],
+      "dest": "sim_loss",
+      "default": "lncc",
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--sim-alpha"
+      ],
+      "dest": "sim_alpha",
+      "default": 0.5,
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--lncc-window"
+      ],
+      "dest": "lncc_window",
+      "default": 9,
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--lam-sim"
+      ],
+      "dest": "lam_sim",
+      "default": 1.0,
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--lam-aux-sim"
+      ],
+      "dest": "lam_aux_sim",
+      "default": 0.0,
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--aux-sim-scale"
+      ],
+      "dest": "aux_sim_scale",
+      "default": 2,
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--lam-diff"
+      ],
+      "dest": "lam_diff",
+      "default": 0.01,
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--lam-bend"
+      ],
+      "dest": "lam_bend",
+      "default": 0.01,
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--physical-regularization",
+        "--no-physical-regularization"
+      ],
+      "dest": "physical_regularization",
+      "default": false,
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--lam-jac"
+      ],
+      "dest": "lam_jac",
+      "default": 0.02,
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--lam-cell-jac"
+      ],
+      "dest": "lam_cell_jac",
+      "default": 0.0,
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--jac-margin"
+      ],
+      "dest": "jac_margin",
+      "default": 0.0,
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--jac-loss"
+      ],
+      "dest": "jac_loss",
+      "default": "all",
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--lam-cap"
+      ],
+      "dest": "lam_cap",
+      "default": 0.005,
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--lam-dice"
+      ],
+      "dest": "lam_dice",
+      "default": 2.0,
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--dice-loss"
+      ],
+      "dest": "dice_loss",
+      "default": "hybrid",
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--dice-w-coarse"
+      ],
+      "dest": "dice_w_coarse",
+      "default": 0.6,
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--dice-w-fine"
+      ],
+      "dest": "dice_w_fine",
+      "default": 1.0,
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--dice-w-finer"
+      ],
+      "dest": "dice_w_finer",
+      "default": 1.0,
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--dice-chunk"
+      ],
+      "dest": "dice_chunk",
+      "default": 4,
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--mask-similarity",
+        "--no-mask-similarity"
+      ],
+      "dest": "mask_similarity",
+      "default": true,
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--checkpoint",
+        "--no-checkpoint"
+      ],
+      "dest": "checkpoint",
+      "default": true,
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--lam-inverse"
+      ],
+      "dest": "lam_inverse",
+      "default": 0.0,
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--inverse-mode"
+      ],
+      "dest": "inverse_mode",
+      "default": "displacement",
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--inverse-border"
+      ],
+      "dest": "inverse_border",
+      "default": 2,
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--profile-macs",
+        "--no-profile-macs"
+      ],
+      "dest": "profile_macs",
+      "default": true,
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--train-pairs-json"
+      ],
+      "dest": "train_pairs_json",
+      "default": null,
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--val-pairs-json"
+      ],
+      "dest": "val_pairs_json",
+      "default": null,
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--train-pair-source"
+      ],
+      "dest": "train_pair_source",
+      "default": "registration_train",
+      "required": false,
+      "choices": [
+        "adjacent",
+        "registration_train"
+      ],
+      "help": null
+    },
+    {
+      "options": [
+        "--train-ratio"
+      ],
+      "dest": "train_ratio",
+      "default": 1.0,
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--train-limit"
+      ],
+      "dest": "train_limit",
+      "default": null,
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--val-limit"
+      ],
+      "dest": "val_limit",
+      "default": null,
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--prealign"
+      ],
+      "dest": "prealign",
+      "default": "rigid",
+      "required": false,
+      "choices": [
+        "rigid",
+        "none"
+      ],
+      "help": null
+    },
+    {
+      "options": [
+        "--normalization"
+      ],
+      "dest": "normalization",
+      "default": "none",
+      "required": false,
+      "choices": [
+        "none",
+        "minmax",
+        "robust",
+        "zscore"
+      ],
+      "help": null
+    },
+    {
+      "options": [
+        "--seed"
+      ],
+      "dest": "seed",
+      "default": 42,
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--epochs"
+      ],
+      "dest": "epochs",
+      "default": 200,
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--batch-size"
+      ],
+      "dest": "batch_size",
+      "default": 1,
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--lr"
+      ],
+      "dest": "lr",
+      "default": 0.0003,
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--weight-decay"
+      ],
+      "dest": "weight_decay",
+      "default": 1e-05,
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--grad-clip"
+      ],
+      "dest": "grad_clip",
+      "default": 1.0,
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--val-every"
+      ],
+      "dest": "val_every",
+      "default": 1,
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--save-every"
+      ],
+      "dest": "save_every",
+      "default": 10,
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--patience"
+      ],
+      "dest": "patience",
+      "default": 10,
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--scheduler"
+      ],
+      "dest": "scheduler",
+      "default": "plateau",
+      "required": false,
+      "choices": [
+        "plateau",
+        "none"
+      ],
+      "help": null
+    },
+    {
+      "options": [
+        "--scheduler-patience"
+      ],
+      "dest": "scheduler_patience",
+      "default": 3,
+      "required": false,
+      "choices": null,
+      "help": "Bad validation checks before the following check reduces LR"
+    },
+    {
+      "options": [
+        "--scheduler-factor"
+      ],
+      "dest": "scheduler_factor",
+      "default": 0.5,
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--scheduler-cooldown"
+      ],
+      "dest": "scheduler_cooldown",
+      "default": 2,
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--min-lr"
+      ],
+      "dest": "min_lr",
+      "default": 1e-06,
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--min-delta"
+      ],
+      "dest": "min_delta",
+      "default": 0.0001,
+      "required": false,
+      "choices": null,
+      "help": "Absolute improvement threshold for scheduler and early stopping"
+    },
+    {
+      "options": [
+        "--lr-grace"
+      ],
+      "dest": "lr_grace",
+      "default": 2,
+      "required": false,
+      "choices": null,
+      "help": "Validation checks allowed after the last LR reduction before stopping"
+    },
+    {
+      "options": [
+        "--monitor"
+      ],
+      "dest": "monitor",
+      "default": "auto",
+      "required": false,
+      "choices": [
+        "auto",
+        "dice",
+        "loss"
+      ],
+      "help": null
+    },
+    {
+      "options": [
+        "--validation-labels"
+      ],
+      "dest": "validation_labels",
+      "default": "auto",
+      "required": false,
+      "choices": [
+        "auto",
+        "yes",
+        "no"
+      ],
+      "help": null
+    },
+    {
+      "options": [
+        "--experiment-id"
+      ],
+      "dest": "experiment_id",
+      "default": null,
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--experiment-description"
+      ],
+      "dest": "experiment_description",
+      "default": null,
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--dice-weight"
+      ],
+      "dest": "lam_dice",
+      "default": "==SUPPRESS==",
+      "required": false,
+      "choices": null,
+      "help": "Alias for --lam-dice; zero disables training segmentation supervision"
+    },
+    {
+      "options": [
+        "--no-dice-loss"
+      ],
+      "dest": "lam_dice",
+      "default": "==SUPPRESS==",
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--label-ids-json"
+      ],
+      "dest": "label_ids_json",
+      "default": null,
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--cell-metrics",
+        "--no-cell-metrics"
+      ],
+      "dest": "cell_metrics",
+      "default": false,
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--train-metrics",
+        "--no-train-metrics"
+      ],
+      "dest": "train_metrics",
+      "default": false,
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--resume"
+      ],
+      "dest": "resume",
+      "default": "auto",
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--no-resume"
+      ],
+      "dest": "resume",
+      "default": null,
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--output-dir"
+      ],
+      "dest": "output_dir",
+      "default": null,
+      "required": false,
+      "choices": null,
+      "help": null
+    }
+  ],
+  "inference": [
+    {
+      "options": [
+        "--root-dir"
+      ],
+      "dest": "root_dir",
+      "default": ".",
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--images-dir"
+      ],
+      "dest": "images_dir",
+      "default": "imagesTr",
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--masks-dir"
+      ],
+      "dest": "masks_dir",
+      "default": "masksTr",
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--labels-dir"
+      ],
+      "dest": "labels_dir",
+      "default": "labelsTr",
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--val-images-dir"
+      ],
+      "dest": "val_images_dir",
+      "default": "imagesVal",
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--val-masks-dir"
+      ],
+      "dest": "val_masks_dir",
+      "default": "masksVal",
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--val-labels-dir"
+      ],
+      "dest": "val_labels_dir",
+      "default": "labelsVal",
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--dataset-json"
+      ],
+      "dest": "dataset_json",
+      "default": "dataset.json",
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--cache-dir"
+      ],
+      "dest": "cache_dir",
+      "default": "rigid_cache",
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--device"
+      ],
+      "dest": "device",
+      "default": "cuda",
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--workers"
+      ],
+      "dest": "workers",
+      "default": 0,
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--threads"
+      ],
+      "dest": "threads",
+      "default": 4,
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--precision"
+      ],
+      "dest": "precision",
+      "default": "auto",
+      "required": false,
+      "choices": [
+        "auto",
+        "float32",
+        "float16",
+        "bfloat16"
+      ],
+      "help": null
+    },
+    {
+      "options": [
+        "--progress",
+        "--no-progress"
+      ],
+      "dest": "progress",
+      "default": true,
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--progress-interval"
+      ],
+      "dest": "progress_interval",
+      "default": 1.0,
+      "required": false,
+      "choices": null,
+      "help": "Minimum seconds between terminal progress updates; logs use at least 30 seconds"
+    },
+    {
+      "options": [
+        "--checkpoint"
+      ],
+      "dest": "checkpoint",
+      "default": null,
+      "required": true,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--warmup-steps"
+      ],
+      "dest": "warmup_steps",
+      "default": 2,
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--profile-macs",
+        "--no-profile-macs"
+      ],
+      "dest": "profile_macs",
+      "default": true,
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--model"
+      ],
+      "dest": "model",
+      "default": null,
+      "required": false,
+      "choices": [
+        "votemorph_disp",
+        "votemorph_svf",
+        "votemorph_coarsetofine_disp",
+        "votemorph_coarsetofine_svf",
+        "votemorph_coarsetofinest_disp",
+        "votemorph_coarsetofinest_svf"
+      ],
+      "help": null
+    },
+    {
+      "options": [
+        "--split"
+      ],
+      "dest": "split",
+      "default": null,
+      "required": false,
+      "choices": [
+        "val",
+        "test",
+        "train"
+      ],
+      "help": "Default: val, or test when --test-pairs-json is supplied"
+    },
+    {
+      "options": [
+        "--pairs-json"
+      ],
+      "dest": "pairs_json",
+      "default": null,
+      "required": false,
+      "choices": null,
+      "help": "Pair manifest for the selected split"
+    },
+    {
+      "options": [
+        "--test-pairs-json"
+      ],
+      "dest": "test_pairs_json",
+      "default": null,
+      "required": false,
+      "choices": null,
+      "help": "Test pair manifest; selects --split test automatically"
+    },
+    {
+      "options": [
+        "--limit"
+      ],
+      "dest": "limit",
+      "default": null,
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--output-dir"
+      ],
+      "dest": "output_dir",
+      "default": null,
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--without-labels"
+      ],
+      "dest": "without_labels",
+      "default": false,
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--allow-training-subjects"
+      ],
+      "dest": "allow_training_subjects",
+      "default": false,
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--query-chunk"
+      ],
+      "dest": "query_chunk",
+      "default": null,
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--cell-metrics",
+        "--no-cell-metrics"
+      ],
+      "dest": "cell_metrics",
+      "default": null,
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--test-images-dir"
+      ],
+      "dest": "test_images_dir",
+      "default": "imagesTs",
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--test-masks-dir"
+      ],
+      "dest": "test_masks_dir",
+      "default": "masksTs",
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--test-labels-dir"
+      ],
+      "dest": "test_labels_dir",
+      "default": "labelsTs",
+      "required": false,
+      "choices": null,
+      "help": null
+    }
+  ],
+  "benchmark": [
+    {
+      "options": [
+        "--model"
+      ],
+      "dest": "model",
+      "default": null,
+      "required": true,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--variant"
+      ],
+      "dest": "variant",
+      "default": null,
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--experiment"
+      ],
+      "dest": "experiment",
+      "default": null,
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--shape"
+      ],
+      "dest": "shape",
+      "default": [
+        64,
+        64,
+        64
+      ],
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--device"
+      ],
+      "dest": "device",
+      "default": "cuda",
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--precision"
+      ],
+      "dest": "precision",
+      "default": "float32",
+      "required": false,
+      "choices": [
+        "float32",
+        "float16",
+        "bfloat16"
+      ],
+      "help": null
+    },
+    {
+      "options": [
+        "--batch-size"
+      ],
+      "dest": "batch_size",
+      "default": 1,
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--warmup"
+      ],
+      "dest": "warmup",
+      "default": 2,
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--repeats"
+      ],
+      "dest": "repeats",
+      "default": 10,
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--threads"
+      ],
+      "dest": "threads",
+      "default": 4,
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--seed"
+      ],
+      "dest": "seed",
+      "default": 42,
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--dice-weight"
+      ],
+      "dest": "dice_weight",
+      "default": 2.0,
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--phase"
+      ],
+      "dest": "phase",
+      "default": "both",
+      "required": false,
+      "choices": [
+        "inference",
+        "training",
+        "both"
+      ],
+      "help": null
+    },
+    {
+      "options": [
+        "--output-dir"
+      ],
+      "dest": "output_dir",
+      "default": "experiments/benchmarks",
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--checkpoint"
+      ],
+      "dest": "checkpoint",
+      "default": null,
+      "required": false,
+      "choices": null,
+      "help": "Optional trained checkpoint, including architecture configuration"
+    },
+    {
+      "options": [
+        "--evaluation-report"
+      ],
+      "dest": "evaluation_report",
+      "default": null,
+      "required": false,
+      "choices": null,
+      "help": "Attach measured end-to-end timing from a *-summary.json"
+    },
+    {
+      "options": [
+        "--profile-macs",
+        "--no-profile-macs"
+      ],
+      "dest": "profile_macs",
+      "default": true,
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--niftyreg-bin"
+      ],
+      "dest": "niftyreg_bin",
+      "default": null,
+      "required": false,
+      "choices": null,
+      "help": null
+    },
+    {
+      "options": [
+        "--deeds-bin"
+      ],
+      "dest": "deeds_bin",
+      "default": null,
+      "required": false,
+      "choices": null,
+      "help": null
+    }
+  ]
+}

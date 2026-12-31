@@ -1,0 +1,80 @@
+--- a/network/TransMatch.py
++++ b/network/TransMatch.py
+@@ -1,21 +1,21 @@
+ import torch.nn as nn
+ import torch
+-import Models.Conv3dReLU as Conv3dReLU
+-import Models.LWSA as LWSA
+-import Models.LWCA as LWCA
+-import Models.Decoder as Decoder
+-import utils.configs_TransMatch as configs
++from . import Conv3dReLU as Conv3dReLU  # PATCH: package-relative import (was Models.Conv3dReLU)
++from . import LWSA as LWSA  # PATCH: package-relative import (was Models.LWSA)
++from . import LWCA as LWCA  # PATCH: package-relative import (was Models.LWCA)
++from . import Decoder as Decoder  # PATCH: package-relative import (was Models.Decoder)
++from . import configs_TransMatch as configs  # PATCH: package-relative import (was utils.configs_TransMatch)
+ 
+ 
+ class TransMatch(nn.Module):
+-    def __init__(self, args):
++    def __init__(self, args, config=None):  # PATCH: optional config (window from the grid); None keeps the LPBA40 config
+         super(TransMatch, self).__init__()
+ 
+         self.avg_pool = nn.AvgPool3d(3, stride=2, padding=1)
+         self.c1 = Conv3dReLU.Conv3dReLU(2, 48, 3, 1, use_batchnorm=False)
+         self.c2 = Conv3dReLU.Conv3dReLU(2, 16, 3, 1, use_batchnorm=False)
+ 
+-        config2 = configs.get_TransMatch_LPBA40_config()
++        config2 = configs.get_TransMatch_LPBA40_config() if config is None else config  # PATCH: see __init__
+         self.moving_lwsa = LWSA.LWSA(config2)
+         self.fixed_lwsa = LWSA.LWSA(config2)
+ 
+--- a/network/LWSA.py
++++ b/network/LWSA.py
+@@ -13,10 +13,10 @@
+ arXiv preprint arXiv:2103.14030.
+ '''
+ 
+-import Models.basic_LWSA as basic
+-import Models.Conv3dReLU as Conv3dReLU
++from . import basic_LWSA as basic  # PATCH: package-relative import (was Models.basic_LWSA)
++from . import Conv3dReLU as Conv3dReLU  # PATCH: package-relative import (was Models.Conv3dReLU)
+ import torch.nn as nn
+-import utils.configs_TransMatch as configs
++from . import configs_TransMatch as configs  # PATCH: package-relative import (was utils.configs_TransMatch)
+ 
+ class LWSA(nn.Module):
+     def __init__(self, config):
+--- a/network/LWCA.py
++++ b/network/LWCA.py
+@@ -13,9 +13,9 @@
+ arXiv preprint arXiv:2103.14030.
+ '''
+ 
+-import Models.basic_LWCA as basic
++from . import basic_LWCA as basic  # PATCH: package-relative import (was Models.basic_LWCA)
+ import torch.nn as nn
+-import utils.configs_TransMatch as configs
++from . import configs_TransMatch as configs  # PATCH: package-relative import (was utils.configs_TransMatch)
+ 
+ class LWCA(nn.Module):
+     def __init__(self, config, dim_diy):
+--- a/network/basic_LWCA.py
++++ b/network/basic_LWCA.py
+@@ -5,7 +5,7 @@
+ from torch.distributions.normal import Normal
+ import torch.nn.functional as nnf
+ import numpy as np
+-import utils.configs_TransMatch as configs
++from . import configs_TransMatch as configs  # PATCH: package-relative import (was utils.configs_TransMatch)
+ 
+ class Mlp(nn.Module):
+     def __init__(self, in_features, hidden_features=None, out_features=None, act_layer=nn.GELU, drop=0.):
+--- a/network/Decoder.py
++++ b/network/Decoder.py
+@@ -1,4 +1,4 @@
+-import Models.Conv3dReLU as opt_Conv
++from . import Conv3dReLU as opt_Conv  # PATCH: package-relative import (was Models.Conv3dReLU)
+ import torch
+ from torch import nn
+ from torch.distributions.normal import Normal

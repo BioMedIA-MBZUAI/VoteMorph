@@ -1,0 +1,35 @@
+{
+  "repository": "https://github.com/tzayuan/TransMatch_TMI",
+  "commit": "cb30a9c6a736b6474492bdaf831161119ca8b411",
+  "commit_date": "2025-04-04",
+  "files": {
+    "network/TransMatch.py": "Models/TransMatch.py",
+    "network/LWSA.py": "Models/LWSA.py",
+    "network/LWCA.py": "Models/LWCA.py",
+    "network/basic_LWSA.py": "Models/basic_LWSA.py",
+    "network/basic_LWCA.py": "Models/basic_LWCA.py",
+    "network/Decoder.py": "Models/Decoder.py",
+    "network/Conv3dReLU.py": "Models/Conv3dReLU.py",
+    "network/configs_TransMatch.py": "utils/configs_TransMatch.py"
+  },
+  "patches": [
+    "network/*.py: package-relative imports (were Models.<module> and utils.configs_TransMatch).",
+    "network/TransMatch.py: optional `config` argument, so the Swin window can follow the grid (padded_shape/32); without it the official LPBA40 config is used as before.",
+    "Models/STN.py is not vendored: model_adapter.py warps with the framework's warp (align_corners=True). The official STN normalises coordinates with 2(x/(n-1) - 0.5) but calls grid_sample with the default align_corners=False, half a voxel off from the field."
+  ],
+  "not_changed": [
+    "The forward pass encodes both images with `moving_lwsa`; `fixed_lwsa` is built but never called (25.5 M parameters without gradients). Kept as released.",
+    "`c2`, `up4` and the unused branch of each DecoderBlock (conv1 or conv3) are built but not used. Kept as released."
+  ],
+  "licence": "no LICENSE file in the repository: the files are not redistributed here; fetch_upstream.py downloads them from the authors and applies upstream.patch",
+  "sha256": {
+    "network/TransMatch.py": "76cf666f6212c1cd4125478e9f330f18464c18b96ee800f4051ebe1f1714af7b",
+    "network/LWSA.py": "f99f525429200dd0d5da00e24c4e4ade36a4b53eaea95919f7e38eca3e9c7c57",
+    "network/LWCA.py": "abf615f7264843e32be4d31bae6e649912f2eda0de289aa8aa4f48ad9dd0146c",
+    "network/basic_LWSA.py": "88c92b3c4cde33dfd512bea2c604dbfc00fada52276e09d2a089d11b57cf5dc8",
+    "network/basic_LWCA.py": "420a6ff8b1712f3737c93283b218617c4d9fa627a53fc676e56df1bd51451d6b",
+    "network/Decoder.py": "dda5fa5b73b0822d566991b2dd7a0b8e8c65cfd402a96e32192ad0f79aa7a6e5",
+    "network/Conv3dReLU.py": "b6cb2d96a5ea0806fd292a4262d5b25857f8ca219d231f5d93128755cea933c6",
+    "network/configs_TransMatch.py": "12c61d2e6c059942ca7df82c8a1c84056afb50fd77c3bdea7634008649d5358a"
+  }
+}

@@ -1,0 +1,48 @@
+--- a/network/networks.py
++++ b/network/networks.py
+@@ -142,10 +142,7 @@
+         self.model = registUnetBlock(input_nc, encoder_nc, decoder_nc, diffeoLayer)
+ 
+     def forward(self, input):
+-        if self.gpu_ids and isinstance(input.data, torch.cuda.FloatTensor):
+-            return nn.parallel.data_parallel(self.model, input, self.gpu_ids)
+-        else:
+-            return self.model(input)
++        return self.model(input)  # PATCH: single-device; the data_parallel branch is removed
+ 
+ class Cblock(nn.Module):
+     def __init__(self, in_ch, out_ch, stride=1):
+@@ -286,7 +283,7 @@
+         grids = torch.meshgrid(vectors)
+         grid = torch.stack(grids)
+         grid = torch.unsqueeze(grid, 0)
+-        grid = grid.type(torch.cuda.FloatTensor)
++        grid = grid.to(device=input.device, dtype=input.dtype)  # PATCH: was grid.type(torch.cuda.FloatTensor)
+ 
+         if self.diffLayer:
+             flow = self.diffeo(flow, grid)
+--- a/network/network_resnet.py
++++ b/network/network_resnet.py
+@@ -61,7 +61,7 @@
+ 
+ class ResNet_D(nn.Module):
+     "Discriminator ResNet architecture from https://github.com/harryliew/WGAN-QC"
+-    def __init__(self, size=64, nc=3, nfilter=64, nfilter_max=512, res_ratio=0.1):
++    def __init__(self, size=64, nc=3, nfilter=64, nfilter_max=512, res_ratio=0.1, spatial_size=(320, 320, 48)):  # PATCH: spatial_size
+         super().__init__()
+         s0 = self.s0 = 4
+         nf = self.nf = nfilter
+@@ -91,7 +91,12 @@
+         self.conv_img = nn.Conv3d(nc, 1*nf, 3, padding=1)
+         self.relu = nn.LeakyReLU(0.2, inplace=True)
+         self.resnet = nn.Sequential(*blocks)
+-        self.fc = nn.Linear(self.nf0*2*10*10, 1)
++        # PATCH: the official layer is Linear(nf0*2*10*10, 1), sized for its 320x320x48 crops (/32 -> 10x10x2);
++        # spatial_size gives the input grid so the same critic fits any grid.
++        out = [n for n in spatial_size]
++        for _ in range(nlayers):
++            out = [(n + 1) // 2 for n in out]
++        self.fc = nn.Linear(self.nf0 * out[0] * out[1] * out[2], 1)
+ 
+     def forward(self, x):
+         batch_size = x.size(0)

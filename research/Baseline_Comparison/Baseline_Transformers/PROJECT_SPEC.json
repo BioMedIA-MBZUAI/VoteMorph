@@ -1,0 +1,9 @@
+{
+  "project": "Baseline_Transformers",
+  "models": [
+    "PVT",
+    "ViTVNet",
+    "nnFormer"
+  ],
+  "conventional": false
+}

@@ -1,0 +1,20 @@
+{
+  "repository": "https://github.com/TVayne/GroupMorph",
+  "commit": "44b240638818cd7d04191629d5fb0151e39b31b1",
+  "commit_date": "2025-07-16",
+  "files": {
+    "network/Net.py": "Model/Net.py",
+    "network/Function.py": "Model/Function.py"
+  },
+  "patches": [
+    "network/Net.py: `from thop import profile` removed (only used by the file's `__main__`); `smoothloss` copied in verbatim from Model/Loss.py, which is not vendored.",
+    "network/Net.py: the spatial transformer is not moved with `.cuda()` in `__init__`.",
+    "network/Function.py: the sampling grid is built on the field's device (was built on the CPU and moved with `.cuda()` on every call).",
+    "network/Function.py: `grid_sample(..., align_corners=True)`. The coordinates are normalised with 2(x/(n-1) - 0.5), which is the align_corners=True convention; upstream left the default (False), so every warp was shifted by up to half a voxel. The framework's evaluation warp uses align_corners=True, so training and testing now agree."
+  ],
+  "licence": "no LICENSE file in the repository: the files are not redistributed here; fetch_upstream.py downloads them from the authors and applies upstream.patch",
+  "sha256": {
+    "network/Net.py": "16fde6b5098941dfe6acf46c0d3ad045f27c4ea3526d9e03742bffe5dd922cfa",
+    "network/Function.py": "625786a551d675f73b04af3005fba0b4c3233cb30edbf806f58ab12d06b294a6"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "registration_test": [
+    {
+      "fixed": "subject_401.nii.gz",
+      "moving": "subject_402.nii.gz"
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+--- a/network/models_cuda.py
++++ b/network/models_cuda.py
+@@ -20,7 +20,7 @@
+ 
+ import numpy as np
+ from torch.distributions.normal import Normal
+-from functional import modetqkrpb_cu
++from .functional import modetqkrpb_cu  # PATCH: package-relative import
+ 
+ 
+ class SpatialTransformer(nn.Module):
+@@ -197,7 +197,7 @@
+         if use_rpb:
+             self.rpb = nn.Parameter(torch.zeros(self.num_heads, self.rpb_size, self.rpb_size, self.rpb_size))
+         vectors = [torch.arange(-s // 2 + 1, s // 2 + 1) for s in [kernel_size] * 3]
+-        grids = torch.meshgrid(vectors)
++        grids = torch.meshgrid(vectors, indexing='ij')  # PATCH: explicit ij (the old default), silences the warning
+         grid = torch.stack(grids, -1).type(torch.FloatTensor)
+         v = grid.reshape(self.kernel_size**3, 3)
+         self.register_buffer('v', v)
+--- a/network/models_cuda_diff.py
++++ b/network/models_cuda_diff.py
+@@ -20,7 +20,7 @@
+ 
+ import numpy as np
+ from torch.distributions.normal import Normal
+-from functional import modetqkrpb_cu
++from .functional import modetqkrpb_cu  # PATCH: package-relative import
+ 
+ 
+ class SpatialTransformer(nn.Module):
+--- a/network/functional.py
++++ b/network/functional.py
+@@ -1,6 +1,14 @@
+ import torch
+ from torch.autograd import Function
+-from modet import modet_fw, modet_bw
++import torch.nn.functional as nnf
++
++# PATCH: the official file imports the compiled `modet` CUDA extension unconditionally. It is now optional:
++# without it (or on the CPU) modetqkrpb_cu uses modet_torch, a pure-PyTorch version of the same operator.
++try:
++    from modet import modet_fw, modet_bw
++except ImportError:
++    modet_fw = modet_bw = None
++
+ 
+ class ModeTFunction(Function):
+     @staticmethod
+@@ -17,12 +25,34 @@
+     def backward(ctx, grad_out):
+         outputs = modet_bw(
+             grad_out.contiguous(),
+-            ctx.saved_variables[0],
+-            ctx.saved_variables[1],
++            ctx.saved_tensors[0],  # PATCH: saved_variables was removed from PyTorch
++            ctx.saved_tensors[1],
+             ctx.bias,
+         )
+         d_query, d_key, d_rpb = outputs
+         return d_query, d_key, d_rpb
+ 
++
++def modet_torch(query, key, rpb):
++    """attn[b, h, i, j, k, (a*K + b')*K + c] = <query[b, h, i, j, k], key[b, h, i+a, j+b', k+c]> + rpb[h, a, b', c].
++
++    query: B x heads x H x W x T x d; key: the padded keys, B x heads x (H+K-1) x (W+K-1) x (T+K-1) x d;
++    rpb: heads x K x K x K or None. Same indexing as modet_fw_kernel in modet/modet_kernel.cu.
++    """
++    size = key.shape[2] - query.shape[2] + 1
++    H, W, T = query.shape[2:5]
++    scores = []
++    for a in range(size):
++        for b in range(size):
++            for c in range(size):
++                score = (query * key[:, :, a:a + H, b:b + W, c:c + T]).sum(-1)
++                if rpb is not None:
++                    score = score + rpb[:, a, b, c].view(1, -1, 1, 1, 1)
++                scores.append(score)
++    return torch.stack(scores, -1)
++
++
+ def modetqkrpb_cu(query, key, rpb):
+-    return ModeTFunction.apply(query, key, rpb)
+\ No newline at end of file
++    if modet_fw is not None and query.is_cuda:
++        return ModeTFunction.apply(query, key, rpb)
++    return modet_torch(query, key, rpb)

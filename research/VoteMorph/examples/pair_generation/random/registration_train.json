@@ -1,0 +1,28 @@
+{
+  "registration_train": [
+    {
+      "fixed": "subject_005.nii.gz",
+      "moving": "subject_001.nii.gz"
+    },
+    {
+      "fixed": "subject_001.nii.gz",
+      "moving": "subject_005.nii.gz"
+    },
+    {
+      "fixed": "subject_001.nii.gz",
+      "moving": "subject_002.nii.gz"
+    },
+    {
+      "fixed": "subject_005.nii.gz",
+      "moving": "subject_004.nii.gz"
+    },
+    {
+      "fixed": "subject_002.nii.gz",
+      "moving": "subject_005.nii.gz"
+    },
+    {
+      "fixed": "subject_002.nii.gz",
+      "moving": "subject_004.nii.gz"
+    }
+  ]
+}

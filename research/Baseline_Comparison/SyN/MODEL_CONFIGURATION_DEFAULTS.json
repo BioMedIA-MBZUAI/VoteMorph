@@ -1,0 +1,872 @@
+{
+  "Baseline_Transformers": {
+    "models/configs_ViTVNet.py": {
+      "get_3DReg_config@7": {
+        "constructor_or_function_defaults": {},
+        "configuration_assignments": {
+          "patches": "ml_collections.ConfigDict({'size': (8, 8, 8)})",
+          "hidden_size": "252",
+          "transformer": "ml_collections.ConfigDict()",
+          "patch_size": "8",
+          "conv_first_channel": "512",
+          "encoder_channels": "(16, 32, 32)",
+          "down_factor": "2",
+          "down_num": "2",
+          "decoder_channels": "(96, 48, 32, 32, 16)",
+          "skip_channels": "(32, 32, 32, 32, 16)",
+          "n_dims": "3",
+          "n_skip": "5"
+        }
+      }
+    },
+    "models/configs_PVT.py": {
+      "get_3DPVTNet_config@27": {
+        "constructor_or_function_defaults": {},
+        "configuration_assignments": {
+          "img_size": "(160, 192, 224)",
+          "patch_size": "4",
+          "embed_dims": "(20, 40, 200, 320)",
+          "num_heads": "(2, 4, 8, 16)",
+          "mlp_ratios": "(8, 8, 4, 4)",
+          "qkv_bias": "True",
+          "norm_layer": "partial(nn.LayerNorm, eps=1e-6)",
+          "depths": "(3, 10, 60, 3)",
+          "sr_ratios": "(8, 4, 2, 1)",
+          "drop_rate": "0.0",
+          "drop_path_rate": "0.1",
+          "if_convskip": "True",
+          "if_transskip": "True",
+          "reg_head_chan": "16"
+        }
+      }
+    },
+    "model_adapter.py": {}
+  },
+  "CycleMorph": {
+    "models/configs.py": {
+      "get_CycleMorph_config@3": {
+        "constructor_or_function_defaults": {},
+        "configuration_assignments": {
+          "batchSize": "1",
+          "inputSize": "(160, 192, 224)",
+          "fineSize": "(160, 192, 224)",
+          "input_nc": "2",
+          "encoder_nc": "(16, 32, 32, 32, 32)",
+          "decoder_nc": "(32, 32, 32, 8, 8, 3)",
+          "beta1": "0.5",
+          "lr": "0.0002",
+          "lambda_A": "0.1",
+          "lambda_B": "0.5",
+          "lambda_R": "0.02",
+          "lr_policy": "'lambda'",
+          "lr_decay_iters": "50",
+          "isTrain": "True",
+          "gpu_ids": "[0]",
+          "which_model_net": "'registUnet'",
+          "init_type": "'normal'",
+          "continue_train": "False",
+          "epoch_count": "0",
+          "niter": "100",
+          "niter_decay": "100"
+        }
+      }
+    },
+    "model_adapter.py": {}
+  },
+  "LDDMM": {
+    "torch_lddmm.py": {
+      "mygaussian@11": {
+        "constructor_or_function_defaults": {
+          "sigma": "1",
+          "size": "5"
+        },
+        "configuration_assignments": {}
+      },
+      "mygaussian_torch_selectcenter@18": {
+        "constructor_or_function_defaults": {
+          "sigma": "1",
+          "center_x": "0",
+          "center_y": "0",
+          "size_x": "100",
+          "size_y": "100"
+        },
+        "configuration_assignments": {}
+      },
+      "mygaussian_torch_selectcenter_meshgrid@26": {
+        "constructor_or_function_defaults": {
+          "sigma": "1",
+          "center_x": "0",
+          "center_y": "0"
+        },
+        "configuration_assignments": {}
+      },
+      "mygaussian3d@31": {
+        "constructor_or_function_defaults": {
+          "sigma": "1",
+          "size": "5"
+        },
+        "configuration_assignments": {}
+      },
+      "mygaussian_3d_torch_selectcenter_meshgrid@38": {
+        "constructor_or_function_defaults": {
+          "sigma": "1",
+          "center_x": "0",
+          "center_y": "0",
+          "center_z": "0"
+        },
+        "configuration_assignments": {}
+      },
+      "__init__@50": {
+        "constructor_or_function_defaults": {
+          "template": "None",
+          "target": "None",
+          "costmask": "None",
+          "outdir": "'./'",
+          "gpu_number": "0",
+          "a": "5.0",
+          "p": "2",
+          "niter": "100",
+          "epsilon": "5e-3",
+          "epsilonL": "1.0e-7",
+          "epsilonT": "2.0e-5",
+          "sigma": "2.0",
+          "sigmaR": "1.0",
+          "nt": "5",
+          "do_lddmm": "1",
+          "do_affine": "0",
+          "checkaffinestep": "0",
+          "optimizer": "'gd'",
+          "sg_mask_mode": "'ones'",
+          "sg_rand_scale": "1.0",
+          "sg_sigma": "1.0",
+          "sg_climbcount": "1",
+          "sg_holdcount": "1",
+          "sg_gamma": "0.9",
+          "adam_alpha": "0.1",
+          "adam_beta1": "0.9",
+          "adam_beta2": "0.999",
+          "adam_epsilon": "1e-8",
+          "ada_rho": "0.95",
+          "ada_epsilon": "1e-6",
+          "rms_rho": "0.9",
+          "rms_epsilon": "1e-8",
+          "rms_alpha": "0.001",
+          "maxclimbcount": "3",
+          "savebestv": "False",
+          "minenergychange": "0.000001",
+          "minbeta": "1e-4",
+          "dtype": "'float'",
+          "im_norm_ms": "0",
+          "slice_alignment": "0",
+          "energy_fraction": "0.02",
+          "energy_fraction_from": "0",
+          "cc": "0",
+          "cc_channels": "[]",
+          "we": "0",
+          "we_channels": "[]",
+          "sigmaW": "1.0",
+          "nMstep": "5",
+          "dx": "None",
+          "low_memory": "0",
+          "update_epsilon": "0",
+          "verbose": "1",
+          "v_scale": "1.0",
+          "v_scale_smoothing": "0"
+        },
+        "configuration_assignments": {}
+      },
+      "loadImage@275": {
+        "constructor_or_function_defaults": {
+          "im_norm_ms": "0"
+        },
+        "configuration_assignments": {}
+      },
+      "computeThisDisplacement@1116": {
+        "constructor_or_function_defaults": {
+          "interpmode": "'bilinear'"
+        },
+        "configuration_assignments": {}
+      },
+      "applyThisTransform@1137": {
+        "constructor_or_function_defaults": {
+          "interpmode": "'bilinear'",
+          "dtype": "'torch.FloatTensor'"
+        },
+        "configuration_assignments": {}
+      },
+      "applyThisTransform2d@1165": {
+        "constructor_or_function_defaults": {
+          "interpmode": "'bilinear'",
+          "dtype": "'torch.FloatTensor'"
+        },
+        "configuration_assignments": {}
+      },
+      "applyThisTransformNT@1191": {
+        "constructor_or_function_defaults": {
+          "interpmode": "'bilinear'",
+          "dtype": "'torch.FloatTensor'",
+          "nt": "None"
+        },
+        "configuration_assignments": {}
+      },
+      "applyThisTransformNT3d@1200": {
+        "constructor_or_function_defaults": {
+          "interpmode": "'bilinear'",
+          "dtype": "'torch.FloatTensor'",
+          "nt": "None"
+        },
+        "configuration_assignments": {}
+      },
+      "applyThisTransformNT2d@1229": {
+        "constructor_or_function_defaults": {
+          "interpmode": "'bilinear'",
+          "dtype": "'torch.FloatTensor'",
+          "nt": "None"
+        },
+        "configuration_assignments": {}
+      },
+      "forwardDeformationAffineVectorized@1362": {
+        "constructor_or_function_defaults": {
+          "interpmode": "'bilinear'"
+        },
+        "configuration_assignments": {}
+      },
+      "forwardDeformationAffineVectorized2d@1377": {
+        "constructor_or_function_defaults": {
+          "interpmode": "'bilinear'"
+        },
+        "configuration_assignments": {}
+      },
+      "computeLinearContrastTransform@1434": {
+        "constructor_or_function_defaults": {
+          "weight": "1.0"
+        },
+        "configuration_assignments": {}
+      },
+      "calculateGradientA@1800": {
+        "constructor_or_function_defaults": {
+          "mode": "'affine'"
+        },
+        "configuration_assignments": {}
+      },
+      "calculateGradientA2d@1862": {
+        "constructor_or_function_defaults": {
+          "mode": "'affine'"
+        },
+        "configuration_assignments": {}
+      },
+      "updateGradientVt@2142": {
+        "constructor_or_function_defaults": {
+          "iter": "0"
+        },
+        "configuration_assignments": {}
+      },
+      "calculateAndUpdateGradientsVt@2230": {
+        "constructor_or_function_defaults": {
+          "iter": "0"
+        },
+        "configuration_assignments": {}
+      },
+      "sa@2286": {
+        "constructor_or_function_defaults": {
+          "a": "None",
+          "b": "None",
+          "theta": "None",
+          "dx": "None",
+          "nx": "None",
+          "niter": "250",
+          "dim": "2",
+          "missingslices": "[]",
+          "epsilonxy": "0.0000025",
+          "epsilontheta": "0.00000055",
+          "minepsilonxy": "float(1e-20)",
+          "minepsilontheta": "2.0*10**-24",
+          "sigmaxy": "0.7*10",
+          "sigmatheta": "np.pi/180*2*10",
+          "sigma_atlas": "1.0",
+          "sigma_target": "1.0",
+          "sigma_target_radius": "30",
+          "min_sigma_target": "1.0",
+          "sigma_atlas_radius": "34",
+          "min_sigma_atlas": "2.",
+          "norm": "0",
+          "smoothing": "1",
+          "optimizer": "'gd'",
+          "beta_1": "0.9",
+          "beta_2": "0.999",
+          "epsilon_adam": "10e-8",
+          "alpha_adam": "0.001",
+          "sg_mask_mode": "'ones'",
+          "sg_sigma": "25"
+        },
+        "configuration_assignments": {}
+      },
+      "applySA@2592": {
+        "constructor_or_function_defaults": {
+          "dx": "None",
+          "nx": "None",
+          "dim": "2"
+        },
+        "configuration_assignments": {}
+      },
+      "saveOutputs@2956": {
+        "constructor_or_function_defaults": {
+          "save_template": "False"
+        },
+        "configuration_assignments": {}
+      },
+      "loadTransforms@2964": {
+        "constructor_or_function_defaults": {
+          "vt0": "None",
+          "vt1": "None",
+          "vt2": "None",
+          "affineA": "None"
+        },
+        "configuration_assignments": {}
+      },
+      "run@3033": {
+        "constructor_or_function_defaults": {
+          "restart": "True",
+          "vt0": "None",
+          "vt1": "None",
+          "vt2": "None",
+          "affineA": "None",
+          "save_template": "False"
+        },
+        "configuration_assignments": {}
+      }
+    }
+  },
+  "MIDIR": {
+    "models.py": {
+      "convNd@24": {
+        "constructor_or_function_defaults": {
+          "kernel_size": "3",
+          "stride": "1",
+          "padding": "1",
+          "a": "0."
+        },
+        "configuration_assignments": {}
+      },
+      "interpolate_@53": {
+        "constructor_or_function_defaults": {
+          "scale_factor": "None",
+          "size": "None",
+          "mode": "None"
+        },
+        "configuration_assignments": {}
+      },
+      "__init__@80": {
+        "constructor_or_function_defaults": {
+          "enc_channels": "(16, 32, 32, 32, 32)",
+          "dec_channels": "(32, 32, 32, 32)",
+          "out_channels": "(16, 16)",
+          "conv_before_out": "True"
+        },
+        "configuration_assignments": {}
+      },
+      "__init__@166": {
+        "constructor_or_function_defaults": {
+          "enc_channels": "(16, 32, 32, 32, 32)",
+          "dec_channels": "(32, 32, 32, 32)",
+          "resize_channels": "(32, 32)",
+          "cps": "(3, 3, 3)",
+          "img_size": "(160, 192, 224)"
+        },
+        "configuration_assignments": {}
+      }
+    },
+    "model_adapter.py": {}
+  },
+  "NiftyReg": {},
+  "SyN": {},
+  "TransMorph": {
+    "models/configs_TransMorph_diff.py": {
+      "get_TransMorphDiff_config@39": {
+        "constructor_or_function_defaults": {},
+        "configuration_assignments": {
+          "if_transskip": "True",
+          "if_convskip": "True",
+          "patch_size": "4",
+          "in_chans": "2",
+          "embed_dim": "96",
+          "depths": "(2, 2, 4, 2)",
+          "num_heads": "(4, 4, 8, 8)",
+          "window_size": "(5, 6, 7)",
+          "mlp_ratio": "4",
+          "pat_merg_rf": "4",
+          "qkv_bias": "False",
+          "drop_rate": "0",
+          "drop_path_rate": "0.3",
+          "ape": "False",
+          "spe": "False",
+          "patch_norm": "True",
+          "use_checkpoint": "False",
+          "out_indices": "(0, 1, 2, 3)",
+          "reg_head_chan": "16",
+          "img_size": "(160, 192, 224)",
+          "image_sigma": "0.01",
+          "prior_lambda": "10",
+          "prior_lambda_mean": "10"
+        }
+      }
+    },
+    "models/configs_TransMorph_bspl.py": {
+      "get_TransMorphBspl_config@37": {
+        "constructor_or_function_defaults": {},
+        "configuration_assignments": {
+          "if_transskip": "True",
+          "if_convskip": "True",
+          "patch_size": "4",
+          "in_chans": "2",
+          "embed_dim": "96",
+          "depths": "(2, 2, 4, 2)",
+          "num_heads": "(4, 4, 8, 8)",
+          "window_size": "(5, 6, 7)",
+          "mlp_ratio": "4",
+          "pat_merg_rf": "4",
+          "qkv_bias": "False",
+          "drop_rate": "0",
+          "drop_path_rate": "0.3",
+          "ape": "False",
+          "spe": "False",
+          "patch_norm": "True",
+          "use_checkpoint": "False",
+          "out_indices": "(0, 1, 2, 3)",
+          "img_size": "(160, 192, 224)",
+          "cps": "(3, 3, 3)",
+          "resize_channels": "(32, 32)"
+        }
+      }
+    },
+    "models/configs_TransMorph_Bayes.py": {
+      "get_3DTransMorphBayes_config@37": {
+        "constructor_or_function_defaults": {},
+        "configuration_assignments": {
+          "if_transskip": "True",
+          "if_convskip": "True",
+          "patch_size": "4",
+          "in_chans": "2",
+          "embed_dim": "96",
+          "depths": "(2, 2, 4, 2)",
+          "num_heads": "(4, 4, 8, 8)",
+          "window_size": "(5, 6, 7)",
+          "mlp_ratio": "4",
+          "pat_merg_rf": "4",
+          "qkv_bias": "False",
+          "drop_rate": "0",
+          "drop_path_rate": "0.3",
+          "ape": "False",
+          "spe": "False",
+          "patch_norm": "True",
+          "use_checkpoint": "False",
+          "out_indices": "(0, 1, 2, 3)",
+          "reg_head_chan": "16",
+          "img_size": "(160, 192, 224)",
+          "MC_drop": "0.15"
+        }
+      }
+    },
+    "models/configs_TransMorph.py": {
+      "get_3DTransMorph_config@36": {
+        "constructor_or_function_defaults": {},
+        "configuration_assignments": {
+          "if_transskip": "True",
+          "if_convskip": "True",
+          "patch_size": "4",
+          "in_chans": "2",
+          "embed_dim": "96",
+          "depths": "(2, 2, 4, 2)",
+          "num_heads": "(4, 4, 8, 8)",
+          "window_size": "(5, 6, 7)",
+          "mlp_ratio": "4",
+          "pat_merg_rf": "4",
+          "qkv_bias": "False",
+          "drop_rate": "0",
+          "drop_path_rate": "0.3",
+          "ape": "False",
+          "spe": "False",
+          "rpe": "True",
+          "patch_norm": "True",
+          "use_checkpoint": "False",
+          "out_indices": "(0, 1, 2, 3)",
+          "reg_head_chan": "16",
+          "img_size": "(160, 192, 224)"
+        }
+      },
+      "get_3DTransMorphNoRelativePosEmbd_config@64": {
+        "constructor_or_function_defaults": {},
+        "configuration_assignments": {
+          "if_transskip": "True",
+          "if_convskip": "True",
+          "patch_size": "4",
+          "in_chans": "2",
+          "embed_dim": "96",
+          "depths": "(2, 2, 4, 2)",
+          "num_heads": "(4, 4, 8, 8)",
+          "window_size": "(5, 6, 7)",
+          "mlp_ratio": "4",
+          "pat_merg_rf": "4",
+          "qkv_bias": "False",
+          "drop_rate": "0",
+          "drop_path_rate": "0.3",
+          "ape": "False",
+          "spe": "False",
+          "rpe": "False",
+          "patch_norm": "True",
+          "use_checkpoint": "False",
+          "out_indices": "(0, 1, 2, 3)",
+          "reg_head_chan": "16",
+          "img_size": "(160, 192, 224)"
+        }
+      },
+      "get_3DTransMorphSin_config@92": {
+        "constructor_or_function_defaults": {},
+        "configuration_assignments": {
+          "if_transskip": "True",
+          "if_convskip": "True",
+          "patch_size": "4",
+          "in_chans": "2",
+          "embed_dim": "96",
+          "depths": "(2, 2, 4, 2)",
+          "num_heads": "(4, 4, 8, 8)",
+          "window_size": "(5, 6, 7)",
+          "mlp_ratio": "4",
+          "pat_merg_rf": "4",
+          "qkv_bias": "False",
+          "drop_rate": "0",
+          "drop_path_rate": "0.3",
+          "ape": "False",
+          "spe": "True",
+          "rpe": "True",
+          "patch_norm": "True",
+          "use_checkpoint": "False",
+          "out_indices": "(0, 1, 2, 3)",
+          "reg_head_chan": "16",
+          "img_size": "(160, 192, 224)",
+          "pos_embed_method": "'relative'"
+        }
+      },
+      "get_3DTransMorphLrn_config@121": {
+        "constructor_or_function_defaults": {},
+        "configuration_assignments": {
+          "if_transskip": "True",
+          "if_convskip": "True",
+          "patch_size": "4",
+          "in_chans": "2",
+          "embed_dim": "96",
+          "depths": "(2, 2, 4, 2)",
+          "num_heads": "(4, 4, 8, 8)",
+          "window_size": "(5, 6, 7)",
+          "mlp_ratio": "4",
+          "pat_merg_rf": "4",
+          "qkv_bias": "False",
+          "drop_rate": "0",
+          "drop_path_rate": "0.3",
+          "ape": "True",
+          "spe": "False",
+          "rpe": "True",
+          "patch_norm": "True",
+          "use_checkpoint": "False",
+          "out_indices": "(0, 1, 2, 3)",
+          "reg_head_chan": "16",
+          "img_size": "(160, 192, 224)"
+        }
+      },
+      "get_3DTransMorphNoConvSkip_config@149": {
+        "constructor_or_function_defaults": {},
+        "configuration_assignments": {
+          "if_transskip": "True",
+          "if_convskip": "False",
+          "patch_size": "4",
+          "in_chans": "2",
+          "embed_dim": "96",
+          "depths": "(2, 2, 4, 2)",
+          "num_heads": "(4, 4, 8, 8)",
+          "window_size": "(5, 6, 7)",
+          "mlp_ratio": "4",
+          "pat_merg_rf": "4",
+          "qkv_bias": "False",
+          "drop_rate": "0",
+          "drop_path_rate": "0.3",
+          "ape": "False",
+          "spe": "False",
+          "rpe": "True",
+          "patch_norm": "True",
+          "use_checkpoint": "False",
+          "out_indices": "(0, 1, 2, 3)",
+          "reg_head_chan": "16",
+          "img_size": "(160, 192, 224)",
+          "pos_embed_method": "'relative'"
+        }
+      },
+      "get_3DTransMorphNoTransSkip_config@181": {
+        "constructor_or_function_defaults": {},
+        "configuration_assignments": {
+          "if_transskip": "False",
+          "if_convskip": "True",
+          "patch_size": "4",
+          "in_chans": "2",
+          "embed_dim": "96",
+          "depths": "(2, 2, 4, 2)",
+          "num_heads": "(4, 4, 8, 8)",
+          "window_size": "(5, 6, 7)",
+          "mlp_ratio": "4",
+          "pat_merg_rf": "4",
+          "qkv_bias": "False",
+          "drop_rate": "0",
+          "drop_path_rate": "0.3",
+          "ape": "False",
+          "spe": "False",
+          "rpe": "True",
+          "patch_norm": "True",
+          "use_checkpoint": "False",
+          "out_indices": "(0, 1, 2, 3)",
+          "reg_head_chan": "16",
+          "img_size": "(160, 192, 224)"
+        }
+      },
+      "get_3DTransMorphNoSkip_config@212": {
+        "constructor_or_function_defaults": {},
+        "configuration_assignments": {
+          "if_transskip": "False",
+          "if_convskip": "False",
+          "patch_size": "4",
+          "in_chans": "2",
+          "embed_dim": "96",
+          "depths": "(2, 2, 4, 2)",
+          "num_heads": "(4, 4, 8, 8)",
+          "window_size": "(5, 6, 7)",
+          "mlp_ratio": "4",
+          "pat_merg_rf": "4",
+          "qkv_bias": "False",
+          "drop_rate": "0",
+          "drop_path_rate": "0.3",
+          "ape": "False",
+          "spe": "False",
+          "rpe": "True",
+          "patch_norm": "True",
+          "use_checkpoint": "False",
+          "out_indices": "(0, 1, 2, 3)",
+          "reg_head_chan": "16",
+          "img_size": "(160, 192, 224)"
+        }
+      },
+      "get_3DTransMorphLarge_config@243": {
+        "constructor_or_function_defaults": {},
+        "configuration_assignments": {
+          "if_transskip": "True",
+          "if_convskip": "True",
+          "patch_size": "4",
+          "in_chans": "2",
+          "embed_dim": "128",
+          "depths": "(2, 2, 12, 2)",
+          "num_heads": "(4, 4, 8, 16)",
+          "window_size": "(5, 6, 7)",
+          "mlp_ratio": "4",
+          "pat_merg_rf": "4",
+          "qkv_bias": "False",
+          "drop_rate": "0",
+          "drop_path_rate": "0.3",
+          "ape": "False",
+          "spe": "False",
+          "rpe": "True",
+          "patch_norm": "True",
+          "use_checkpoint": "False",
+          "out_indices": "(0, 1, 2, 3)",
+          "reg_head_chan": "16",
+          "img_size": "(160, 192, 224)"
+        }
+      },
+      "get_3DTransMorphSmall_config@271": {
+        "constructor_or_function_defaults": {},
+        "configuration_assignments": {
+          "if_transskip": "True",
+          "if_convskip": "True",
+          "patch_size": "4",
+          "in_chans": "2",
+          "embed_dim": "48",
+          "depths": "(2, 2, 4, 2)",
+          "num_heads": "(4, 4, 4, 4)",
+          "window_size": "(5, 6, 7)",
+          "mlp_ratio": "4",
+          "pat_merg_rf": "4",
+          "qkv_bias": "False",
+          "drop_rate": "0",
+          "drop_path_rate": "0.3",
+          "ape": "False",
+          "spe": "False",
+          "rpe": "True",
+          "patch_norm": "True",
+          "use_checkpoint": "False",
+          "out_indices": "(0, 1, 2, 3)",
+          "reg_head_chan": "16",
+          "img_size": "(160, 192, 224)"
+        }
+      },
+      "get_3DTransMorphTiny_config@299": {
+        "constructor_or_function_defaults": {},
+        "configuration_assignments": {
+          "if_transskip": "True",
+          "if_convskip": "True",
+          "patch_size": "4",
+          "in_chans": "2",
+          "embed_dim": "6",
+          "depths": "(2, 2, 4, 2)",
+          "num_heads": "(2, 2, 4, 4)",
+          "window_size": "(5, 6, 7)",
+          "mlp_ratio": "4",
+          "pat_merg_rf": "4",
+          "qkv_bias": "False",
+          "drop_rate": "0",
+          "drop_path_rate": "0.3",
+          "ape": "False",
+          "spe": "False",
+          "rpe": "True",
+          "patch_norm": "True",
+          "use_checkpoint": "False",
+          "out_indices": "(0, 1, 2, 3)",
+          "reg_head_chan": "16",
+          "img_size": "(160, 192, 224)"
+        }
+      }
+    },
+    "model_adapter.py": {
+      "model_settings@39": {
+        "constructor_or_function_defaults": {
+          "args": "None"
+        },
+        "configuration_assignments": {}
+      }
+    }
+  },
+  "VoxelMorph": {
+    "models.py": {
+      "__init__@30": {
+        "constructor_or_function_defaults": {
+          "mode": "'bilinear'"
+        },
+        "configuration_assignments": {}
+      },
+      "__init__@74": {
+        "constructor_or_function_defaults": {
+          "stride": "1"
+        },
+        "configuration_assignments": {}
+      },
+      "__init__@95": {
+        "constructor_or_function_defaults": {
+          "nb_features": "None",
+          "nb_levels": "None",
+          "feat_mult": "1"
+        },
+        "configuration_assignments": {}
+      },
+      "__init__@175": {
+        "constructor_or_function_defaults": {
+          "nb_unet_features": "None",
+          "nb_unet_levels": "None",
+          "unet_feat_mult": "1",
+          "use_probs": "False"
+        },
+        "configuration_assignments": {}
+      },
+      "__init__@254": {
+        "constructor_or_function_defaults": {
+          "nb_unet_features": "((16, 32, 32, 32), (32, 32, 32, 32, 32, 16, 16))",
+          "nb_unet_levels": "None",
+          "unet_feat_mult": "1",
+          "use_probs": "False"
+        },
+        "configuration_assignments": {}
+      },
+      "__init__@333": {
+        "constructor_or_function_defaults": {
+          "nb_unet_features": "((32, 64, 64, 64), (64, 64, 64, 64, 64, 32, 32))",
+          "nb_unet_levels": "None",
+          "unet_feat_mult": "1",
+          "use_probs": "False"
+        },
+        "configuration_assignments": {}
+      },
+      "__init__@412": {
+        "constructor_or_function_defaults": {
+          "nb_unet_features": "((14, 28, 144, 320), (1152, 1152, 320, 144, 28, 14, 14))",
+          "nb_unet_levels": "None",
+          "unet_feat_mult": "1",
+          "use_probs": "False"
+        },
+        "configuration_assignments": {}
+      }
+    }
+  },
+  "VoxelMorph-diff": {
+    "models.py": {
+      "identity_map@70": {
+        "constructor_or_function_defaults": {
+          "dtype": "np.float32"
+        },
+        "configuration_assignments": {}
+      },
+      "gen_identity_map@99": {
+        "constructor_or_function_defaults": {
+          "resize_factor": "1.",
+          "normalized": "True"
+        },
+        "configuration_assignments": {}
+      },
+      "__init__@160": {
+        "constructor_or_function_defaults": {
+          "zero_boundary": "False",
+          "using_bilinear": "True",
+          "using_01_input": "True"
+        },
+        "configuration_assignments": {}
+      },
+      "__init__@225": {
+        "constructor_or_function_defaults": {
+          "zero_boundary": "False",
+          "use_bilinear": "True",
+          "use_01_input": "True"
+        },
+        "configuration_assignments": {}
+      },
+      "__init__@245": {
+        "constructor_or_function_defaults": {
+          "kernel_size": "3",
+          "stride": "1",
+          "padding": "1",
+          "bias": "True",
+          "batchnorm": "False",
+          "residual": "False",
+          "nonlinear": "nn.LeakyReLU(0.2)"
+        },
+        "configuration_assignments": {}
+      },
+      "__init__@283": {
+        "constructor_or_function_defaults": {
+          "mode": "'bilinear'"
+        },
+        "configuration_assignments": {}
+      },
+      "__init__@327": {
+        "constructor_or_function_defaults": {
+          "zero_boundary": "False",
+          "using_scale": "False",
+          "mode": "'bilinear'"
+        },
+        "configuration_assignments": {}
+      },
+      "__init__@376": {
+        "constructor_or_function_defaults": {
+          "image_sigma": "0.01",
+          "prior_lambda": "10",
+          "prior_lambda_mean": "10"
+        },
+        "configuration_assignments": {}
+      }
+    },
+    "model_adapter.py": {}
+  },
+  "deedsBCV": {}
+}

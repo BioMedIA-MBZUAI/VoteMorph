@@ -1,0 +1,21 @@
+{
+  "repository": "https://github.com/boahK/OTMorph",
+  "commit": "5e22b2b839229df03cc62052005a8ab968e6141a",
+  "commit_date": "2024-12-24",
+  "files": {
+    "network/networks.py": "models/networks.py",
+    "network/network_unet.py": "models/network_unet.py",
+    "network/network_resnet.py": "models/network_resnet.py"
+  },
+  "patches": [
+    "network/networks.py: the sampling grid follows the input's device (was `torch.cuda.FloatTensor`); the `data_parallel` branch is removed (single device).",
+    "network/network_resnet.py: the critic's last layer was `Linear(nf0*2*10*10, 1)`, fixed to the official 320x320x48 crops; it is now sized from the training grid (`spatial_size`).",
+    "The training step (official OTMorph_model.py) is in model_adapter.py, see below."
+  ],
+  "licence": "no LICENSE file in the repository: the files are not redistributed here; fetch_upstream.py downloads them from the authors and applies upstream.patch",
+  "sha256": {
+    "network/networks.py": "1c056034b1de4dfe6edf41a54e266049e3befcba48c15069238e1a8f4d9ed888",
+    "network/network_unet.py": "650ede45ebf3a25f9cc2983e010c3c34f3644ba329165abad0f0286ed3e0ef50",
+    "network/network_resnet.py": "11529f636cf5bf4f82c7772806adb376d0885740a04bd0c3ccebfc46338d4e34"
+  }
+}

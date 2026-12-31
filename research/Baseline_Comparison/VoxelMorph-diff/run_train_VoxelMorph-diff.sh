@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+set -euo pipefail
+project_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+selected_variant=VoxelMorph-diff
+arguments=("$@")
+for ((i=0; i<${#arguments[@]}; i++)); do
+    case "${arguments[i]}" in
+        --variant) selected_variant="${arguments[i+1]}" ;;
+        --variant=*) selected_variant="${arguments[i]#--variant=}" ;;
+    esac
+done
+python "$project_dir/train_vxm_diff.py" --output-root "$project_dir/experiments" --patience 10 --resume auto "$@"

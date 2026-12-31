@@ -1,0 +1,41 @@
+--- a/network/UTSRMorph.py
++++ b/network/UTSRMorph.py
+@@ -5,7 +5,7 @@
+ from torch.distributions.normal import Normal
+ import torch.nn.functional as nnf
+ import numpy as np
+-import models_oasis.configs_UTSRMorph as configs
++from . import configs_UTSRMorph as configs  # PATCH: package-relative import (was models_oasis.configs_UTSRMorph)
+ from einops import rearrange
+ 
+ import torch.nn.functional as F
+@@ -914,7 +914,7 @@
+                 torch.zeros(1, embed_dim, patches_resolution[0], patches_resolution[1], patches_resolution[2]))
+             trunc_normal_(self.absolute_pos_embed, std=.02)
+         elif self.spe:
+-            self.pos_embd = SinPositionalEncoding3D(embed_dim).cuda()
++            self.pos_embd = SinPositionalEncoding3D(embed_dim)  # PATCH: no .cuda(); moved with the model
+             #self.pos_embd = SinusoidalPositionEmbedding().cuda()
+         self.pos_drop = nn.Dropout(p=drop_rate)
+ 
+@@ -1183,7 +1183,8 @@
+             new_locs = new_locs.permute(0, 2, 3, 4, 1)
+             new_locs = new_locs[..., [2, 1, 0]]
+ 
+-        return nnf.grid_sample(src, new_locs, align_corners=False, mode=self.mode)
++        # PATCH: align_corners=True to match the 2*(x/(n-1)-0.5) normalisation above, as in every other baseline here
++        return nnf.grid_sample(src, new_locs, align_corners=True, mode=self.mode)
+ 
+ class UTSRMorph(nn.Module):
+     def __init__(self, config):
+--- a/network/configs_UTSRMorph.py
++++ b/network/configs_UTSRMorph.py
+@@ -80,7 +80,7 @@
+     config.if_convskip = True
+     config.patch_size = 4
+     config.in_chans = 2
+-    config.embed_dim = 160
++    config.embed_dim = 128  # PATCH: 160 in models_oasis; the paper (Table I) and models_abdomen give 128
+     config.depths = (2, 2, 18, 2)
+     config.num_heads = (4, 4, 8, 16)
+     config.window_size = (5, 6, 7)

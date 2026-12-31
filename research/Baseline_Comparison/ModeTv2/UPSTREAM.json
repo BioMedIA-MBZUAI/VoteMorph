@@ -1,0 +1,29 @@
+{
+  "repository": "https://github.com/ZAX130/ModeTv2",
+  "commit": "aa91fa19c5904bd3da52b17ea6ee60dfb0cb0b73",
+  "commit_date": "2025-11-19",
+  "files": {
+    "network/models_cuda.py": "models_cuda.py",
+    "network/models_cuda_diff.py": "models_cuda_diff.py",
+    "network/functional.py": "functional.py",
+    "modet/include/utils.h": "modet/include/utils.h",
+    "modet/modet.cpp": "modet/modet.cpp",
+    "modet/modet_kernel.cu": "modet/modet_kernel.cu",
+    "modet/setup.py": "modet/setup.py"
+  },
+  "patches": [
+    "network/models_cuda.py, models_cuda_diff.py: package-relative import of `functional`; models_cuda.py: explicit `indexing='ij'` in one meshgrid (the old default).",
+    "network/functional.py: the compiled `modet` extension is optional. Without it (or on the CPU) the operator runs as `modet_torch`, a pure-PyTorch version with the same indexing as `modet_fw_kernel` (checked against a literal transcription of the kernel and by gradcheck: `tests_revision`). It uses more memory and time than the extension; the results are the same.",
+    "network/functional.py: `ctx.saved_variables` -> `ctx.saved_tensors` (removed from current PyTorch)."
+  ],
+  "licence": "no LICENSE file in the repository: the files are not redistributed here; fetch_upstream.py downloads them from the authors and applies upstream.patch",
+  "sha256": {
+    "network/models_cuda.py": "b31e172bb020f576a8200e710dc8967f1a4a7be05fa9bcf259175fa7a4109290",
+    "network/models_cuda_diff.py": "a87c15b927fdf39f8f6676c0e5b1f30a1388fc29c435590f61858695772b1f3e",
+    "network/functional.py": "7ed9007d317cfa4ca67a90298d343e14d529e577aa256f79b2068972e62de463",
+    "modet/include/utils.h": "b0a82be187d8ee7f3cb859fe7f2015dd8416703127ec2c4ccc18132faad1be7a",
+    "modet/modet.cpp": "da4ffc1e8b98c44fbf8485a2c232d26debf4db38383487561ccde65cf4c2e74d",
+    "modet/modet_kernel.cu": "64d98557d4ca2b1c5512a2ae51b57c7233c4d766ac7564e2691e5db8898b90c0",
+    "modet/setup.py": "c5ccb3cf46a53f95859ed09fd3cc1057071b79950aa1eb06d3479b89cea839bc"
+  }
+}

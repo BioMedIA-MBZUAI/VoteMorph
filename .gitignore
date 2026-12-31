@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+*.egg-info/
+build/
+dist/
+site/
+.pytest_cache/
+*.pt
+*.trch
+experiments/
+rigid_cache/
+.DS_Store
+._*

@@ -1,0 +1,37 @@
+{
+  "data_sha256": {
+    "data/__init__.py": "6f11581db2b4487aaaf6eb8704a9acbe89cddd1ccde4652211c1a838bc70efde",
+    "data/data_utils.py": "62afe2a92fc0367f905771858031d091fb1c1c6576cb82f929ea9e4013aac6c0",
+    "data/datasets.py": "ddd50157ff6e1794e3ccf854cc56850132ef220491382a53d9c13042805b2487",
+    "data/rand.py": "c0189d11375826279fb988f9a555e51f156272ab3e28bf20ceaaec085d3a1933",
+    "data/trans.py": "b5ab7461bdb03ac88003436e81b3a251c91de1f732fd9bb9fa49ecc33ad496b4",
+    "data/utils_dataset.py": "174bba08dd9e37ff90cbc6119dbe78e5592cfa1c5360aad40b6e7bea6948698a"
+  },
+  "changed_original_files": [
+    "infer_PVT.py",
+    "infer_ViTVNet.py",
+    "infer_nnFormer.py",
+    "models/PVT.py",
+    "models/ViTVNet.py",
+    "models/nnFormer/Swin_Unet_l_gelunorm.py",
+    "train_PVT.py",
+    "train_ViTVNet.py",
+    "train_nnFormer.py"
+  ],
+  "added_files": [
+    "README_REGISTRATION.md",
+    "infer_registration.py",
+    "model_adapter.py",
+    "models/transformer_layers.py",
+    "pair_selection.py",
+    "registration_common.py",
+    "requirements-registration.txt",
+    "run_smoke_test.sh",
+    "run_smoke_test_PVT.sh",
+    "run_smoke_test_ViTVNet.sh",
+    "run_smoke_test_nnFormer.sh",
+    "smoke_test.py",
+    "train_registration.py",
+    "verify_model.py"
+  ]
+}

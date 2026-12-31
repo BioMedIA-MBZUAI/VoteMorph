@@ -1,0 +1,65 @@
+--- a/network/Net.py
++++ b/network/Net.py
+@@ -1,6 +1,8 @@
+-from thop import profile
++# PATCH: 'from thop import profile' removed (only used by the __main__ FLOP count)
+ import os
+-from .Loss import *
++import numpy as np  # PATCH: Loss.py not vendored; only smoothloss (below) and these imports were used
++import torch
++import torch.nn as nn
+ import torch.nn.functional as F
+ from .Function import SpatialTransformer, upsample
+ 
+@@ -41,6 +43,14 @@
+         corrs.append(cost_volume)
+     return corrs
+ 
++def smoothloss(y_pred):
++    # Copied verbatim from the official Model/Loss.py
++    dy = torch.abs(y_pred[:,:,1:, :, :] - y_pred[:,:, :-1, :, :])
++    dx = torch.abs(y_pred[:,:,:, 1:, :] - y_pred[:,:, :, :-1, :])
++    dz = torch.abs(y_pred[:,:,:, :, 1:] - y_pred[:,:, :, :, :-1])
++    return (torch.mean(dx * dx)+torch.mean(dy*dy)+torch.mean(dz*dz))/3.0
++
++
+ class voxelencoder(nn.Module):
+     def conv_block(self, in_ch, out_ch, kernel_size=3, stride=1, padding=1, bias=False, batchnorm=False):
+         if batchnorm:
+@@ -308,7 +318,7 @@
+     def __init__(self, in_ch, basic_channel=8, imgshape=(160, 192, 192), groups=(4, 2, 2)):
+         super(GruopMorph, self).__init__()
+ 
+-        self.transformer = SpatialTransformer().cuda()
++        self.transformer = SpatialTransformer()  # PATCH: no .cuda(); moved with the model
+ 
+         self.mf = voxelencoder(in_ch, basic_channel)
+         self.max_displacement1 = 1
+--- a/network/Function.py
++++ b/network/Function.py
+@@ -39,12 +39,11 @@
+     def forward(self, src, flow, mode='bilinear'):
+         shape = flow.shape[2:]
+ 
+-        vectors = [torch.arange(0, s) for s in shape]
+-        grids = torch.meshgrid(vectors)
++        # PATCH: the grid is built on the field's device and dtype (was built on the CPU, then grid.cuda())
++        vectors = [torch.arange(0, s, device=flow.device, dtype=flow.dtype) for s in shape]
++        grids = torch.meshgrid(vectors, indexing='ij')
+         grid = torch.stack(grids)  # y, x, z
+         grid = torch.unsqueeze(grid, 0)  # add batch
+-        grid = grid.type(torch.FloatTensor)
+-        grid = grid.cuda()
+         # grid = grid
+ 
+         new_locs = grid + flow
+@@ -59,7 +58,8 @@
+             new_locs = new_locs.permute(0, 2, 3, 4, 1)
+             new_locs = new_locs[..., [2,1,0]]
+ 
+-        return F.grid_sample(src, new_locs, mode=mode)
++        # PATCH: align_corners=True to match the 2*(x/(n-1)-0.5) normalisation above (upstream used the default False)
++        return F.grid_sample(src, new_locs, mode=mode, align_corners=True)
+ 
+ 
+ def save_img(I_img,savename):

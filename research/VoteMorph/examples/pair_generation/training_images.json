@@ -1,0 +1,54 @@
+{
+  "training": [
+    {
+      "image": "./imagesTr/subject_001.nii.gz",
+      "label": "./labelsTr/subject_001.nii.gz",
+      "mask": "./masksTr/subject_001.nii.gz"
+    },
+    {
+      "image": "./imagesTr/subject_002.nii.gz",
+      "label": "./labelsTr/subject_002.nii.gz",
+      "mask": "./masksTr/subject_002.nii.gz"
+    },
+    {
+      "image": "./imagesTr/subject_003.nii.gz",
+      "label": "./labelsTr/subject_003.nii.gz",
+      "mask": "./masksTr/subject_003.nii.gz"
+    },
+    {
+      "image": "./imagesTr/subject_004.nii.gz",
+      "label": "./labelsTr/subject_004.nii.gz",
+      "mask": "./masksTr/subject_004.nii.gz"
+    },
+    {
+      "image": "./imagesTr/subject_005.nii.gz",
+      "label": "./labelsTr/subject_005.nii.gz",
+      "mask": "./masksTr/subject_005.nii.gz"
+    },
+    {
+      "image": "./imagesTr/subject_006.nii.gz",
+      "label": "./labelsTr/subject_006.nii.gz",
+      "mask": "./masksTr/subject_006.nii.gz"
+    },
+    {
+      "image": "./imagesTr/subject_007.nii.gz",
+      "label": "./labelsTr/subject_007.nii.gz",
+      "mask": "./masksTr/subject_007.nii.gz"
+    },
+    {
+      "image": "./imagesTr/subject_008.nii.gz",
+      "label": "./labelsTr/subject_008.nii.gz",
+      "mask": "./masksTr/subject_008.nii.gz"
+    },
+    {
+      "image": "./imagesTr/subject_009.nii.gz",
+      "label": "./labelsTr/subject_009.nii.gz",
+      "mask": "./masksTr/subject_009.nii.gz"
+    },
+    {
+      "image": "./imagesTr/subject_010.nii.gz",
+      "label": "./labelsTr/subject_010.nii.gz",
+      "mask": "./masksTr/subject_010.nii.gz"
+    }
+  ]
+}

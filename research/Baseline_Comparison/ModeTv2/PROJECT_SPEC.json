@@ -1,0 +1,10 @@
+{
+  "project": "ModeTv2",
+  "models": [
+    "ModeTv2",
+    "ModeTv2-Large",
+    "ModeTv2-diff",
+    "ModeTv2-diff-Large"
+  ],
+  "conventional": false
+}

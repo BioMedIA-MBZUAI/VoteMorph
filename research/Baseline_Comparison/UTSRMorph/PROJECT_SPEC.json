@@ -1,0 +1,9 @@
+{
+  "project": "UTSRMorph",
+  "models": [
+    "UTSRMorph",
+    "UTSRMorph-Small",
+    "UTSRMorph-Large"
+  ],
+  "conventional": false
+}

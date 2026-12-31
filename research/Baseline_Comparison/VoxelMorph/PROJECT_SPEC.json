@@ -1,0 +1,11 @@
+{
+  "project": "VoxelMorph",
+  "models": [
+    "VoxelMorph",
+    "VxmDense_1",
+    "VxmDense_2",
+    "VxmDensex2",
+    "VxmDense_huge"
+  ],
+  "conventional": false
+}

@@ -1,0 +1,19 @@
+{
+  "project": "TransMorph",
+  "models": [
+    "TransMorph",
+    "TransMorph-No-Conv-Skip",
+    "TransMorph-No-Trans-Skip",
+    "TransMorph-No-Skip",
+    "TransMorph-Lrn",
+    "TransMorph-Sin",
+    "TransMorph-No-RelPosEmbed",
+    "TransMorph-Large",
+    "TransMorph-Small",
+    "TransMorph-Tiny",
+    "TransMorph_diff",
+    "TransMorph_bspl",
+    "TransMorph_Bayes"
+  ],
+  "conventional": false
+}

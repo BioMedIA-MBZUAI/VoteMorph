@@ -1,0 +1,1 @@
+-r MIDIR/requirements-rigid.txt

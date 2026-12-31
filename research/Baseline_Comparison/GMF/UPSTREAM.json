@@ -1,0 +1,9 @@
+{
+  "repository": null,
+  "source": "Paper only: Q. Zhang, C. Luan, J. Duan, Y. Zhou, Global-aware multi-scale fusion network for unsupervised non-rigid medical image registration, Optics and Laser Technology 194:114437, 2026, doi:10.1016/j.optlastec.2025.114437. No official code is released (data statement: available on request).",
+  "files": {
+    "network/gmf.py": "written from the paper (Eqs. 1-13, Figs. 1-3); encoder blocks, five levels and the field fusion of Eq. (10) follow ModeTv2's released code (Baseline_Comparison/ModeTv2/network/models_cuda.py)"
+  },
+  "interpretations": "README_GMF.md, section Interpretations",
+  "licence": "own implementation"
+}

@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "votemorph"
+version = "0.1.0"
+description = "VoteMorph: diffeomorphic medical image registration by sparse bipartite graph correspondences"
+readme = "README_PYPI.md"
+license = { text = "PolyForm-Noncommercial-1.0.0" }
+requires-python = ">=3.10"
+authors = [{ name = "Mostafa Salem" }, { name = "Salma Hassan" }, { name = "Vijay Ram Kumar Papineni" }, { name = "Ayman Elsayed" }, { name = "Mohammad Yaqub" }]
+keywords = ["medical image registration", "deformable registration", "graph neural networks", "diffeomorphic", "deep learning"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering :: Medical Science Apps.",
+    "Topic :: Scientific/Engineering :: Image Processing",
+]
+dependencies = ["torch>=2.1", "numpy>=1.24", "scipy>=1.10", "nibabel>=5.0"]
+
+[project.urls]
+Homepage = "https://github.com/BioMedIA-MBZUAI/VoteMorph"
+Repository = "https://github.com/BioMedIA-MBZUAI/VoteMorph"
+Weights = "https://huggingface.co/VoteMorph/VoteMorph"
+
+[project.optional-dependencies]
+report = ["matplotlib>=3.7"]
+prepare = ["antspyx>=0.4"]
+docs = ["mkdocs>=1.5", "mkdocs-material>=9.5"]
+test = ["pytest>=7"]
+all = ["matplotlib>=3.7", "antspyx>=0.4"]
+
+[project.scripts]
+votemorph = "votemorph.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

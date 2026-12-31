@@ -1,0 +1,7 @@
+torch>=2.5
+numpy>=1.24,<3
+scipy>=1.10
+nibabel>=5.1
+scikit-image>=0.21
+matplotlib>=3.7
+filelock>=3.12

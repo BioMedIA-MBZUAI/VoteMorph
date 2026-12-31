@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use VoteMorph, please cite the paper."
+title: "VoteMorph: Learning Sparse Bipartite Graph Correspondences for Diffeomorphic Medical Image Registration"
+authors:
+  - family-names: Salem
+    given-names: Mostafa
+  - family-names: Hassan
+    given-names: Salma
+  - family-names: Papineni
+    given-names: Vijay Ram Kumar
+  - family-names: Elsayed
+    given-names: Ayman
+  - family-names: Yaqub
+    given-names: Mohammad
+version: 0.1.0
+license: PolyForm-Noncommercial-1.0.0

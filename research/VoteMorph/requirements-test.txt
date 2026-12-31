@@ -1,0 +1,2 @@
+-r requirements-rigid.txt
+pytest>=8

@@ -1,0 +1,18 @@
+site_name: VoteMorph
+site_description: Diffeomorphic medical image registration by sparse bipartite graph correspondences
+theme:
+  name: material
+  features: [navigation.sections, content.code.copy]
+nav:
+  - Home: index.md
+  - Installation: installation.md
+  - Quick start: quickstart.md
+  - Command line: cli.md
+  - Python API: api.md
+  - Pretrained models: models.md
+  - Preparing your images: preparing.md
+  - Training and fine-tuning: training.md
+  - Outputs and report: outputs.md
+  - Reproducing the paper: reproduce.md
+  - FAQ: faq.md
+markdown_extensions: [admonition, tables, pymdownx.superfences]

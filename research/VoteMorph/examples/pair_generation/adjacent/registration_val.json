@@ -1,0 +1,16 @@
+{
+  "registration_val": [
+    {
+      "fixed": "subject_007.nii.gz",
+      "moving": "subject_008.nii.gz"
+    },
+    {
+      "fixed": "subject_008.nii.gz",
+      "moving": "subject_009.nii.gz"
+    },
+    {
+      "fixed": "subject_009.nii.gz",
+      "moving": "subject_010.nii.gz"
+    }
+  ]
+}

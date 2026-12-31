@@ -1,0 +1,20 @@
+{
+  "repository": "https://github.com/Runshi-Zhang/UTSRMorph",
+  "commit": "7c9508d5281d0042418415924ef38ece4c096198",
+  "commit_date": "2025-08-22",
+  "files": {
+    "network/UTSRMorph.py": "models_oasis/UTSRMorph.py",
+    "network/configs_UTSRMorph.py": "models_oasis/configs_UTSRMorph.py"
+  },
+  "patches": [
+    "network/UTSRMorph.py: package-relative import of the configs (was `models_oasis.configs_UTSRMorph`).",
+    "network/UTSRMorph.py: the sinusoidal position embedding (unused, `spe=False`) no longer calls `.cuda()`.",
+    "network/UTSRMorph.py: grid_sample align_corners=True to match its (n-1) coordinate normalisation",
+    "network/configs_UTSRMorph.py: UTSRMorph-Large embed_dim 160 -> 128, as in the paper (Table I) and the authors' models_abdomen config."
+  ],
+  "licence": "no LICENSE file in the repository: the files are not redistributed here; fetch_upstream.py downloads them from the authors and applies upstream.patch",
+  "sha256": {
+    "network/UTSRMorph.py": "49fde6faab23587cbf02b89f0832cd9a6d226c3bd321846bbf94e71d55c3c229",
+    "network/configs_UTSRMorph.py": "a1bfc536f09edeaba4536a6ede663d9de735084019e31d610d9fee45decff6c9"
+  }
+}

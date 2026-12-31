@@ -1,0 +1,2 @@
+-r requirements-registration.txt
+antspyx>=0.5.4

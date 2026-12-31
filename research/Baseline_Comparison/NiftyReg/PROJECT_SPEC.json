@@ -1,0 +1,7 @@
+{
+  "project": "NiftyReg",
+  "models": [
+    "NiftyReg"
+  ],
+  "conventional": true
+}
