@@ -27,7 +27,7 @@ Weights = "https://huggingface.co/VoteMorph/VoteMorph"
 [project.optional-dependencies]
 report = ["matplotlib>=3.7"]
 prepare = ["antspyx>=0.4"]
-docs = ["mkdocs>=1.5", "mkdocs-material>=9.5"]
+docs = ["mkdocs>=1.5,<2", "mkdocs-material>=9.5,<10"]
 test = ["pytest>=7"]
 all = ["matplotlib>=3.7", "antspyx>=0.4"]
 

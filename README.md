@@ -21,7 +21,7 @@
 <!-- Add the links when they exist: wrap each badge in <a href="..."> ... </a> and drop "coming soon" from its label.
      Website: https://biomedia-mbzuai.github.io/VoteMorph/   Preprint: arXiv abstract page -->
 <p align="center">
-  <img alt="Project website: coming soon" src="https://img.shields.io/badge/Website-coming%20soon-0A66C2?style=for-the-badge&logo=googlechrome&logoColor=white">
+  <a href="https://biomedia-mbzuai.github.io/VoteMorph/"><img alt="Project website" src="https://img.shields.io/badge/Website-VoteMorph-0A66C2?style=for-the-badge&logo=googlechrome&logoColor=white"></a>
   <a href="https://huggingface.co/VoteMorph/VoteMorph"><img alt="Weights on Hugging Face" src="https://img.shields.io/badge/Weights-Hugging%20Face-FFD21E?style=for-the-badge&logo=huggingface&logoColor=black"></a>
   <img alt="Preprint on arXiv: coming soon" src="https://img.shields.io/badge/Preprint-arXiv%20(coming%20soon)-B31B1B?style=for-the-badge&logo=arxiv&logoColor=white">
 </p>
@@ -165,7 +165,7 @@ See [docs/reproduce.md](docs/reproduce.md) for data preparation and the exact co
 
 ## Documentation
 
-Full documentation is in [`docs/`](docs/) (installation, usage, models, training and fine-tuning, Python API, outputs, reproducing the paper). Build it locally with `pip install "votemorph[docs]"` and `mkdocs serve`.
+Full documentation is on the [project website](https://biomedia-mbzuai.github.io/VoteMorph/) and in [`docs/`](docs/) (installation, usage, models, training and fine-tuning, Python API, outputs, reproducing the paper). Build it locally with `pip install "votemorph[docs]"` and `mkdocs serve`.
 
 ## Citation
 

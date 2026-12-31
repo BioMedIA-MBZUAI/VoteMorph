@@ -1,18 +1,67 @@
 site_name: VoteMorph
 site_description: Diffeomorphic medical image registration by sparse bipartite graph correspondences
+site_url: https://biomedia-mbzuai.github.io/VoteMorph/
+repo_url: https://github.com/BioMedIA-MBZUAI/VoteMorph
+repo_name: BioMedIA-MBZUAI/VoteMorph
+edit_uri: edit/main/docs/
+copyright: VoteMorph is released under the PolyForm Noncommercial License 1.0.0. Research software, not a medical device.
+
 theme:
   name: material
-  features: [navigation.sections, content.code.copy]
+  logo: assets/votemorph-mark.svg
+  favicon: assets/votemorph-mark.svg
+  icon:
+    repo: fontawesome/brands/github
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - toc.follow
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+
+extra_css:
+  - assets/extra.css
+
 nav:
   - Home: index.md
-  - Installation: installation.md
-  - Quick start: quickstart.md
-  - Command line: cli.md
-  - Python API: api.md
-  - Pretrained models: models.md
-  - Preparing your images: preparing.md
-  - Training and fine-tuning: training.md
-  - Outputs and report: outputs.md
+  - Get started:
+      - Installation: installation.md
+      - Quick start: quickstart.md
+      - Pretrained models: models.md
+      - Preparing your images: preparing.md
+  - Usage:
+      - Command line: cli.md
+      - Python API: api.md
+      - Training and fine-tuning: training.md
+      - Outputs and report: outputs.md
   - Reproducing the paper: reproduce.md
   - FAQ: faq.md
-markdown_extensions: [admonition, tables, pymdownx.superfences]
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.highlight
+  - pymdownx.inlinehilite
+  - pymdownx.superfences
